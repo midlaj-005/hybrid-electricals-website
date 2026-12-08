@@ -1,0 +1,650 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid Electricals® — High Voltage, Grid Automation & Engineering</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-progress-bar" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Grain Noise Layer -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Preloader with Impossible Geometry -->
+    <div id="preloader" class="preloader" aria-hidden="true">
+        <svg class="preloader__svg" viewBox="-95 -167 366 374" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="88" cy="166" rx="176" ry="30" fill="#0e0f12" opacity="0.3"></ellipse>
+            <!-- Blue Corner Facet -->
+            <polygon points="0,-34 29,-17 0,0 -29,-17" fill="#0037ff"></polygon>
+            <polygon points="29,17 0,34 0,0 29,-17" fill="#0037ff"></polygon>
+            <polygon points="-29,17 0,34 0,0 -29,-17" fill="#0037ff"></polygon>
+            <!-- Cube Structure -->
+            <polygon points="29,-17 59,0 29,17 0,0" fill="#2d3039"></polygon>
+            <polygon points="59,34 29,51 29,17 59,0" fill="#131418"></polygon>
+            <polygon points="0,34 29,51 29,17 0,0" fill="#1e2026"></polygon>
+            <polygon points="59,0 88,17 59,34 29,17" fill="#2d3039"></polygon>
+            <polygon points="88,51 59,68 59,34 88,17" fill="#131418"></polygon>
+            <polygon points="29,51 59,68 59,34 29,17" fill="#1e2026"></polygon>
+            <polygon points="88,17 118,34 88,51 59,34" fill="#2d3039"></polygon>
+            <polygon points="118,68 88,85 88,51 118,34" fill="#131418"></polygon>
+            <polygon points="59,68 88,85 88,51 59,34" fill="#1e2026"></polygon>
+            <polygon points="118,34 147,51 118,68 88,51" fill="#2d3039"></polygon>
+            <polygon points="147,85 118,102 118,68 147,51" fill="#131418"></polygon>
+            <polygon points="88,85 118,102 118,68 88,51" fill="#1e2026"></polygon>
+            <polygon points="147,51 177,68 147,85 118,68" fill="#2d3039"></polygon>
+            <polygon points="177,102 147,119 147,85 177,68" fill="#131418"></polygon>
+            <polygon points="118,102 147,119 147,85 118,68" fill="#1e2026"></polygon>
+            <!-- Vertical loop -->
+            <polygon points="177,68 206,85 177,102 147,85" fill="#2d3039"></polygon>
+            <polygon points="206,119 177,136 177,102 206,85" fill="#131418"></polygon>
+            <polygon points="147,119 177,136 177,102 147,85" fill="#1e2026"></polygon>
+            <polygon points="177,34 206,51 177,68 147,51" fill="#2d3039"></polygon>
+            <polygon points="177,0 206,17 177,34 147,17" fill="#2d3039"></polygon>
+            <polygon points="177,-34 206,-17 177,0 147,-17" fill="#2d3039"></polygon>
+            <polygon points="177,-68 206,-51 177,-34 147,-51" fill="#2d3039"></polygon>
+            <polygon points="177,-102 206,-85 177,-68 147,-85" fill="#2d3039"></polygon>
+            <polygon points="177,-136 206,-119 177,-102 147,-119" fill="#2d3039"></polygon>
+            <polygon points="147,-119 177,-102 147,-85 118,-102" fill="#2d3039"></polygon>
+            <polygon points="118,-102 147,-85 118,-68 88,-85" fill="#2d3039"></polygon>
+            <polygon points="88,-85 118,-68 88,-51 59,-68" fill="#2d3039"></polygon>
+            <polygon points="59,-68 88,-51 59,-34 29,-51" fill="#2d3039"></polygon>
+            <polygon points="29,-51 59,-34 29,-17 0,-34" fill="#2d3039"></polygon>
+            <polygon points="0,-34 29,-17 0,0 -29,-17" fill="#0037ff"></polygon>
+        </svg>
+        <div class="preloader__meta">
+            <span class="preloader__word">hybrid<sup>®</sup></span>
+            <span id="preloader-counter" class="preloader__count eyebrow tabular-nums">000</span>
+        </div>
+    </div>
+
+    <!-- Fixed Header with Difference Blending -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="site-logo">hybrid<sup>®</sup></a>
+
+            <nav class="primary-nav" aria-label="Main Navigation">
+                <a href="index.html" class="nav-link active">about</a>
+                <a href="products.html" class="nav-link">products</a>
+                <a href="brands.html" class="nav-link">brands</a>
+                <a href="contact.html" class="nav-link">contact</a>
+            </nav>
+
+            <a href="products.html" class="nav-external eyebrow">grid.specifications ↗</a>
+
+            <button type="button" id="mobile-toggle" class="mobile-menu-btn" aria-label="Toggle Navigation">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer">
+        <nav class="mobile-nav-list">
+            <a href="index.html" class="mobile-nav-item">
+                <span class="eyebrow text-accent-on-ink">01</span>
+                <span>/about</span>
+            </a>
+            <a href="products.html" class="mobile-nav-item">
+                <span class="eyebrow text-accent-on-ink">02</span>
+                <span>/products</span>
+            </a>
+            <a href="brands.html" class="mobile-nav-item">
+                <span class="eyebrow text-accent-on-ink">03</span>
+                <span>/brands</span>
+            </a>
+            <a href="contact.html" class="mobile-nav-item">
+                <span class="eyebrow text-accent-on-ink">04</span>
+                <span>/contact</span>
+            </a>
+        </nav>
+        <div style="border-top: 1px solid var(--line-paper); padding-top: 1.5rem;">
+            <p class="eyebrow text-paper-muted">direct dispatch: engineering@hybridelectricals.com</p>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero 250vh Sticky Scroll Inspection Stage (Kott Studio Architectural Style) -->
+        <section class="hero-scroll-container">
+            <div class="hero-sticky-stage">
+                <!-- Background Giant Monolithic Type -->
+                <div class="hero-giant-type" id="hero-giant-type" aria-hidden="true">
+                    <span class="hero-giant-word" id="hero-giant-word"><span class="highlight">HY</span>BRID</span>
+                </div>
+
+                <!-- Central 3D Impossible Visual (WebGL Three.js + SVG Fallback) -->
+                <div class="hero-center-visual">
+                    <div class="impossible-mesh-wrap" id="impossible-mesh-wrap">
+                        <canvas id="hero-3d-canvas" class="hero-3d-canvas"></canvas>
+                        <div class="hero-floor-shadow" id="hero-floor-shadow"></div>
+                        <!-- SVG Fallback if WebGL unavailable -->
+                        <svg class="impossible-mesh" id="impossible-mesh-svg" viewBox="-95 -167 366 374"
+                            xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                            <ellipse cx="88" cy="166" rx="176" ry="30" fill="#000000" opacity="0.12"></ellipse>
+                            <!-- Core high-voltage corner -->
+                            <polygon points="0,-34 29,-17 0,0 -29,-17" fill="#0037ff"></polygon>
+                            <polygon points="29,17 0,34 0,0 29,-17" fill="#0037ff"></polygon>
+                            <polygon points="-29,17 0,34 0,0 -29,-17" fill="#0037ff"></polygon>
+                            <!-- Body cubes -->
+                            <polygon points="29,-17 59,0 29,17 0,0" fill="#2d3039"></polygon>
+                            <polygon points="59,34 29,51 29,17 59,0" fill="#131418"></polygon>
+                            <polygon points="0,34 29,51 29,17 0,0" fill="#1e2026"></polygon>
+                            <polygon points="59,0 88,17 59,34 29,17" fill="#2d3039"></polygon>
+                            <polygon points="88,51 59,68 59,34 88,17" fill="#131418"></polygon>
+                            <polygon points="29,51 59,68 59,34 29,17" fill="#1e2026"></polygon>
+                            <polygon points="88,17 118,34 88,51 59,34" fill="#2d3039"></polygon>
+                            <polygon points="118,68 88,85 88,51 118,34" fill="#131418"></polygon>
+                            <polygon points="59,68 88,85 88,51 59,34" fill="#1e2026"></polygon>
+                            <polygon points="118,34 147,51 118,68 88,51" fill="#2d3039"></polygon>
+                            <polygon points="147,85 118,102 118,68 147,51" fill="#131418"></polygon>
+                            <polygon points="88,85 118,102 118,68 88,51" fill="#1e2026"></polygon>
+                            <polygon points="147,51 177,68 147,85 118,68" fill="#2d3039"></polygon>
+                            <polygon points="177,102 147,119 147,85 177,68" fill="#131418"></polygon>
+                            <polygon points="118,102 147,119 147,85 118,68" fill="#1e2026"></polygon>
+                            <polygon points="177,68 206,85 177,102 147,85" fill="#2d3039"></polygon>
+                            <polygon points="206,119 177,136 177,102 206,85" fill="#131418"></polygon>
+                            <polygon points="147,119 177,136 177,102 147,85" fill="#1e2026"></polygon>
+                            <!-- Upward leg -->
+                            <polygon points="177,34 206,51 177,68 147,51" fill="#2d3039"></polygon>
+                            <polygon points="177,0 206,17 177,34 147,17" fill="#2d3039"></polygon>
+                            <polygon points="177,-34 206,-17 177,0 147,-17" fill="#2d3039"></polygon>
+                            <polygon points="177,-68 206,-51 177,-34 147,-51" fill="#2d3039"></polygon>
+                            <polygon points="177,-102 206,-85 177,-68 147,-85" fill="#2d3039"></polygon>
+                            <polygon points="177,-136 206,-119 177,-102 147,-119" fill="#2d3039"></polygon>
+                            <!-- Top leg returning -->
+                            <polygon points="147,-119 177,-102 147,-85 118,-102" fill="#2d3039"></polygon>
+                            <polygon points="118,-102 147,-85 118,-68 88,-85" fill="#2d3039"></polygon>
+                            <polygon points="88,-85 118,-68 88,-51 59,-68" fill="#2d3039"></polygon>
+                            <polygon points="59,-68 88,-51 59,-34 29,-51" fill="#2d3039"></polygon>
+                            <polygon points="29,-51 59,-34 29,-17 0,-34" fill="#2d3039"></polygon>
+                            <polygon points="0,-34 29,-17 0,0 -29,-17" fill="#0037ff"></polygon>
+                            <polygon points="29,17 0,34 0,0 29,-17" fill="#0037ff"></polygon>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Darkness Curtain: immerses the user as they pass through the window -->
+                <div class="portal-darkness" id="portal-darkness" aria-hidden="true"></div>
+
+                <!-- Poetic Manifesto -->
+                <div class="hero-manifesto" id="hero-manifesto">
+                    <p>there are probably currents we simply cannot bend. <br><em class="serif-italic">we are not sure
+                            of that.</em></p>
+                </div>
+
+                <!-- Bottom Live Telemetry Coordinates -->
+                <div class="hero-bottom-bar" id="hero-bottom-bar">
+                    <span class="eyebrow text-paper-muted">industrial electrical engineering & distribution</span>
+                    <div class="scroll-indicator">
+                        <span id="hero-scroll-counter" class="eyebrow tabular-nums text-accent-on-ink">000</span>
+                        <span id="hero-scroll-note" class="eyebrow">scroll to inspect ↓</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 01: Selected Flagship Work (Sticky Image Preview + Interactive List) -->
+        <section id="work" class="section-work">
+            <div class="work-layout">
+                <!-- Sticky Left Preview Column -->
+                <div class="work-sticky-col">
+                    <p class="eyebrow text-paper-muted">
+                        <span class="idx-tag text-accent-on-ink">01</span> — flagship systems
+                    </p>
+                    <h2 class="work-title"><span class="masked-line-wrap"><span class="masked-line">Systems that <em
+                                    class="serif-italic">power</em>.</span></span></h2>
+
+                    <div class="work-preview-monitor">
+                        <img id="preview-0" class="preview-layer active" src="images/hero_electrical.png"
+                            alt="High Voltage Substation Switchgear">
+                        <img id="preview-1" class="preview-layer" src="images/product_cable.png"
+                            alt="Industrial Power Cable Systems">
+                        <img id="preview-2" class="preview-layer" src="images/product_switch.png"
+                            alt="Smart Touch Control Panel">
+                        <img id="preview-3" class="preview-layer" src="images/hero_bg.png"
+                            alt="Grid Telemetry & Busway">
+                        <img id="preview-4" class="preview-layer" src="images/product_headphones.png"
+                            alt="Industrial Field Radios & Safety">
+                        <img id="preview-5" class="preview-layer" src="images/product_watch.png"
+                            alt="Phase Telemetry Monitors">
+                    </div>
+
+                    <p class="eyebrow text-paper-faint" style="margin-top: 1rem;">hover telemetry indices to inspect
+                        schematic preview</p>
+                </div>
+
+                <!-- Right Column Interactive System List -->
+                <div class="work-list">
+                    <a href="products.html" class="work-item" data-preview-index="0" data-cursor="view">
+                        <div class="work-item-inner">
+                            <div class="work-item-heading">
+                                <span class="work-num">01/</span>
+                                <span class="work-name">Substation Alpha-9</span>
+                            </div>
+                            <span class="work-tagline">33kV switchgear / scada · 2026</span>
+                        </div>
+                        <img src="images/hero_electrical.png" class="work-mobile-img" alt="Substation Alpha-9">
+                    </a>
+
+                    <a href="products.html" class="work-item" data-preview-index="1" data-cursor="view">
+                        <div class="work-item-inner">
+                            <div class="work-item-heading">
+                                <span class="work-num">02/</span>
+                                <span class="work-name">Ducab High-Tension</span>
+                            </div>
+                            <span class="work-tagline">subterranean armored · 2026</span>
+                        </div>
+                        <img src="images/product_cable.png" class="work-mobile-img" alt="Ducab High-Tension">
+                    </a>
+
+                    <a href="products.html" class="work-item" data-preview-index="2" data-cursor="view">
+                        <div class="work-item-inner">
+                            <div class="work-item-heading">
+                                <span class="work-num">03/</span>
+                                <span class="work-name">SmartTouch V4</span>
+                            </div>
+                            <span class="work-tagline">schneider / knx automation · 2025</span>
+                        </div>
+                        <img src="images/product_switch.png" class="work-mobile-img" alt="SmartTouch V4">
+                    </a>
+
+                    <a href="products.html" class="work-item" data-preview-index="3" data-cursor="view">
+                        <div class="work-item-inner">
+                            <div class="work-item-heading">
+                                <span class="work-num">04/</span>
+                                <span class="work-name">Nexa Busway 4000A</span>
+                            </div>
+                            <span class="work-tagline">solid copper distribution · 2025</span>
+                        </div>
+                        <img src="images/hero_bg.png" class="work-mobile-img" alt="Nexa Busway 4000A">
+                    </a>
+
+                    <a href="products.html" class="work-item" data-preview-index="4" data-cursor="view">
+                        <div class="work-item-inner">
+                            <div class="work-item-heading">
+                                <span class="work-num">05/</span>
+                                <span class="work-name">ABB ArcShield</span>
+                            </div>
+                            <span class="work-tagline">optical flash suppression · 2025</span>
+                        </div>
+                        <img src="images/product_headphones.png" class="work-mobile-img" alt="ABB ArcShield">
+                    </a>
+
+                    <a href="products.html" class="work-item" data-preview-index="5" data-cursor="view">
+                        <div class="work-item-inner">
+                            <div class="work-item-heading">
+                                <span class="work-num">06/</span>
+                                <span class="work-name">Legrand PhaseMatrix</span>
+                            </div>
+                            <span class="work-tagline">modular distribution racks · 2024</span>
+                        </div>
+                        <img src="images/product_watch.png" class="work-mobile-img" alt="Legrand PhaseMatrix">
+                    </a>
+
+                    <div
+                        style="margin-top: 3rem; display: flex; justify-content: space-between; align-items: baseline;">
+                        <span class="eyebrow text-paper-faint">switchgear · cables · automation · busways</span>
+                        <span class="eyebrow text-paper-faint">( engineered, certified, shipped )</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 02: Hardware Shelf (Horizontal Cards with Glitch Hover) -->
+        <section id="shelf" class="section-shelf">
+            <div class="shelf-header">
+                <div>
+                    <p class="eyebrow text-paper-muted">
+                        <span class="idx-tag text-accent-on-ink">02</span> — modular components
+                    </p>
+                    <h2 class="shelf-title"><span class="masked-line-wrap"><span class="masked-line">In your grid, <em
+                                    class="serif-italic">too</em>.</span></span></h2>
+                </div>
+                <a href="products.html" class="eyebrow text-paper-muted" style="text-decoration: underline;">view full
+                    catalog shelf →</a>
+            </div>
+
+            <div class="shelf-grid">
+                <a href="products.html" class="shelf-card" data-cursor="inspect">
+                    <div class="shelf-card-thumb">
+                        <img src="images/product_switch.png" alt="Smart Switch Panel">
+                    </div>
+                    <div class="shelf-card-meta">
+                        <div>
+                            <span class="eyebrow text-paper-faint">schneider electric</span>
+                            <h3 class="shelf-card-name glitch" data-glitch="SmartSwitch V4">SmartSwitch V4</h3>
+                        </div>
+                        <span class="shelf-card-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="products.html" class="shelf-card" data-cursor="inspect">
+                    <div class="shelf-card-thumb">
+                        <img src="images/product_cable.png" alt="Industrial Power Cable">
+                    </div>
+                    <div class="shelf-card-meta">
+                        <div>
+                            <span class="eyebrow text-paper-faint">ducab certified</span>
+                            <h3 class="shelf-card-name glitch" data-glitch="Armored 33kV">Armored 33kV</h3>
+                        </div>
+                        <span class="shelf-card-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="products.html" class="shelf-card" data-cursor="inspect">
+                    <div class="shelf-card-thumb">
+                        <img src="images/hero_electrical.png" alt="Modular Switchgear Cell">
+                    </div>
+                    <div class="shelf-card-meta">
+                        <div>
+                            <span class="eyebrow text-paper-faint">abb power</span>
+                            <h3 class="shelf-card-name glitch" data-glitch="UniGear ZS1">UniGear ZS1</h3>
+                        </div>
+                        <span class="shelf-card-arrow">↗</span>
+                    </div>
+                </a>
+
+                <a href="products.html" class="shelf-card" data-cursor="inspect">
+                    <div class="shelf-card-thumb">
+                        <img src="images/hero_bg.png" alt="OptoGrid Lumina Matrix">
+                    </div>
+                    <div class="shelf-card-meta">
+                        <div>
+                            <span class="eyebrow text-paper-faint">v.max commercial</span>
+                            <h3 class="shelf-card-name glitch" data-glitch="OptoGrid Pro">OptoGrid Pro</h3>
+                        </div>
+                        <span class="shelf-card-arrow">↗</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Section 03: Core Capabilities (Warm Paper Inversion Section) -->
+        <section id="capabilities" class="section-paper">
+            <span class="paper-corner-cross cross-tl">+</span>
+            <span class="paper-corner-cross cross-tr">+</span>
+
+            <p class="eyebrow text-ink-muted">
+                <span class="idx-tag text-accent">03</span> — core capabilities
+            </p>
+
+            <div class="editorial-grid">
+                <div class="grid-cell col-span-8">
+                    <div>
+                        <h2 class="cell-headline"><span class="masked-line-wrap"><span class="masked-line">Precision,
+                                    within <em class="serif-italic">reason</em>.</span></span></h2>
+                        <p class="cell-desc" style="max-width: 36rem; margin-top: 1rem;">
+                            ( reason negotiable. ) high-voltage substations, smart automation, heavy industrial cabling,
+                            and telemetry: engineered under one roof, so nothing gets lost between contractors. there
+                            are no disconnects. engineers, yes; excuses, no.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid-cell col-span-4">
+                    <span class="eyebrow text-accent">01</span>
+                    <h3 class="cell-title">Switchgear & Substations</h3>
+                    <p class="cell-desc">low and medium voltage assemblies engineered to IEC 61439 standards.</p>
+                </div>
+
+                <div class="grid-cell col-span-4">
+                    <span class="eyebrow text-accent">02</span>
+                    <h3 class="cell-title">Smart Automation</h3>
+                    <p class="cell-desc">KNX, Modbus, and BACnet infrastructure for intelligent building telemetry.</p>
+                </div>
+
+                <div class="grid-cell col-span-8">
+                    <span class="eyebrow text-accent">03</span>
+                    <h3 class="cell-title">High-Tension Infrastructure & Cabling</h3>
+                    <p class="cell-desc">heavy duty cross-linked subterranean power cables and solid copper busduct
+                        systems.</p>
+                    <div class="pill-list">
+                        <span class="pill-tag">subterranean armored</span>
+                        <span class="pill-tag">copper busways</span>
+                        <span class="pill-tag">fire-rated cable</span>
+                        <span class="pill-tag">harmonic filters</span>
+                    </div>
+                </div>
+
+                <div class="grid-cell col-span-8">
+                    <span class="eyebrow text-accent">04</span>
+                    <h3 class="cell-title">Industrial Safety & Protection Relays</h3>
+                    <p class="cell-desc">arc flash suppression, earth fault surveillance, and high-speed circuit
+                        protection.</p>
+                    <div class="pill-list">
+                        <span class="pill-tag">optical arc detection</span>
+                        <span class="pill-tag">differential relays</span>
+                        <span class="pill-tag">surge arresters</span>
+                    </div>
+                </div>
+
+                <div class="grid-cell col-span-4">
+                    <span class="eyebrow text-accent">05</span>
+                    <h3 class="cell-title">Brand OEM Supply</h3>
+                    <p class="cell-desc">direct authorized sourcing for Schneider, Ducab, ABB, Legrand, and Eaton.</p>
+                </div>
+
+                <div class="grid-cell col-span-12">
+                    <span class="eyebrow text-accent">06</span>
+                    <h3 class="cell-title">Field Commissioning & 24/7 Grid Support</h3>
+                    <p class="cell-desc">we do not vanish once the panel is energized. certified field engineers on call
+                        24 hours a day.</p>
+                    <div class="pill-list">
+                        <span class="pill-tag">thermal imaging audits</span>
+                        <span class="pill-tag">relay calibration</span>
+                        <span class="pill-tag">emergency load balancing</span>
+                        <span class="pill-tag">annual preventive overhaul</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 04: Engineering Lab & Interactive Specimens -->
+        <section id="lab" class="section-lab">
+            <div class="lab-header">
+                <div>
+                    <p class="eyebrow text-paper-muted">
+                        <span class="idx-tag text-accent-on-ink">04</span> — the engineering lab
+                    </p>
+                    <h2 class="lab-title"><span class="masked-line-wrap"><span class="masked-line">Currents that <em
+                                    class="serif-italic">think</em>.</span></span></h2>
+                </div>
+                <p class="eyebrow text-paper-muted" style="max-width: 26rem;">
+                    live algorithmic simulations of electromagnetic fields, harmonic oscillation, and grid phase
+                    balance. running 60fps in your browser.
+                </p>
+            </div>
+
+            <div class="lab-grid">
+                <div class="lab-card" data-cursor="simulate">
+                    <div class="lab-canvas-wrap">
+                        <canvas id="canvas-specimen-1" class="lab-canvas" width="200" height="200"></canvas>
+                    </div>
+                    <span class="lab-specimen-id">001 — telemetry</span>
+                    <h3 class="lab-name glitch" data-glitch="Harmonic Osc">Harmonic Osc</h3>
+                    <p class="lab-desc">real-time sinusoidal 3-phase wave interference monitor under variable industrial
+                        inductive load.</p>
+                </div>
+
+                <div class="lab-card" data-cursor="simulate">
+                    <div class="lab-canvas-wrap">
+                        <canvas id="canvas-specimen-2" class="lab-canvas" width="200" height="200"></canvas>
+                    </div>
+                    <span class="lab-specimen-id">002 — circuit matrix</span>
+                    <h3 class="lab-name glitch" data-glitch="Grid Pulse">Grid Pulse</h3>
+                    <p class="lab-desc">nodal current routing through an isometric busway grid, calculating dynamic
+                        latency.</p>
+                </div>
+
+                <div class="lab-card" data-cursor="simulate">
+                    <div class="lab-canvas-wrap">
+                        <canvas id="canvas-specimen-3" class="lab-canvas" width="200" height="200"></canvas>
+                    </div>
+                    <span class="lab-specimen-id">003 — flux field</span>
+                    <h3 class="lab-name glitch" data-glitch="Flux Vector">Flux Vector</h3>
+                    <p class="lab-desc">magnetic field vector calculations surrounding high-ampere copper conductor
+                        coils.</p>
+                </div>
+
+                <div class="lab-card" data-cursor="simulate">
+                    <div class="lab-canvas-wrap">
+                        <canvas id="canvas-specimen-4" class="lab-canvas" width="200" height="200"></canvas>
+                    </div>
+                    <span class="lab-specimen-id">004 — frequency balance</span>
+                    <h3 class="lab-name glitch" data-glitch="Phase Load">Phase Load</h3>
+                    <p class="lab-desc">dynamic 50Hz frequency spectrum analyzer testing transient surges and harmonics.
+                    </p>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; display: flex; justify-content: space-between; align-items: baseline;">
+                <span class="eyebrow text-paper-faint">( running live WebGL / Canvas2D mathematics )</span>
+                <a href="products.html" class="eyebrow text-paper-muted" style="text-decoration: underline;">inspect
+                    equipment specs ↗</a>
+            </div>
+        </section>
+
+        <!-- Section 05: Editorial Inquiry Terminal (Kott Studio Contact Experience) -->
+        <section id="contact" class="section-contact">
+            <div class="contact-layout">
+                <div class="contact-left">
+                    <p class="eyebrow text-paper-muted">
+                        <span class="idx-tag text-accent-on-ink">05</span> — transmit transmission
+                    </p>
+                    <h2 class="contact-title"><span class="masked-line-wrap"><span class="masked-line">Bring us the <em
+                                    class="serif-italic">complex grid</em>.</span></span></h2>
+                    <p class="cell-desc" style="color: var(--text-paper-muted); margin-top: 1.5rem; max-width: 28rem;">
+                        the substation with the tight deadline. the high-voltage design other suppliers declined. the
+                        facility requiring custom switchgear and certified cabling. we are ready.
+                    </p>
+                </div>
+
+                <div class="contact-right">
+                    <form id="contact-terminal-form" class="contact-form"
+                        onsubmit="event.preventDefault(); alert('Transmission dispatched. Hybrid Electricals engineering desk will respond within 4 hours.');">
+                        <div class="form-grid-2">
+                            <div class="input-group">
+                                <label class="input-label" for="contact-name">engineer / organization</label>
+                                <input type="text" id="contact-name" class="input-underline"
+                                    placeholder="your name or firm" required>
+                            </div>
+                            <div class="input-group">
+                                <label class="input-label" for="contact-email">return frequency</label>
+                                <input type="email" id="contact-email" class="input-underline"
+                                    placeholder="engineer@plant.com" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">infrastructure category</label>
+                            <div class="chip-group" id="chips-category">
+                                <button type="button" class="chip-btn selected">high voltage switchgear</button>
+                                <button type="button" class="chip-btn">subterranean cables</button>
+                                <button type="button" class="chip-btn">smart automation & knx</button>
+                                <button type="button" class="chip-btn">copper busways</button>
+                                <button type="button" class="chip-btn">protection relays</button>
+                                <button type="button" class="chip-btn">brand OEM procurement</button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">voltage rating / scale</label>
+                            <div class="chip-group" id="chips-voltage">
+                                <button type="button" class="chip-btn selected">&lt; 1kV Low Voltage</button>
+                                <button type="button" class="chip-btn">11kV Medium Voltage</button>
+                                <button type="button" class="chip-btn">33kV High Voltage</button>
+                                <button type="button" class="chip-btn">132kV Substation</button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label" for="contact-scope">technical requirements & scope</label>
+                            <textarea id="contact-scope" class="input-underline" rows="3"
+                                placeholder="a few technical specifics regarding your single-line diagram or schedule..."
+                                required></textarea>
+                        </div>
+
+                        <div
+                            style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 1rem;">
+                            <button type="submit" class="btn-electric">transmit dispatch ↗</button>
+                            <span class="eyebrow text-paper-faint">certified electrical engineers respond
+                                directly</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Kott Studio Brutalist Footer -->
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="footer-brand-col">
+                <a href="index.html" class="footer-huge-logo">hybrid<sup>®</sup></a>
+                <p class="footer-credo">We engineer it, then we power it. Established 1998.</p>
+            </div>
+
+            <nav class="footer-links-col" aria-label="Index">
+                <span class="eyebrow text-paper-faint">index</span>
+                <a href="index.html" class="footer-link">/about</a>
+                <a href="products.html" class="footer-link">/products</a>
+                <a href="brands.html" class="footer-link">/brands</a>
+                <a href="contact.html" class="footer-link">/contact</a>
+            </nav>
+
+            <div class="footer-links-col">
+                <span class="eyebrow text-paper-faint">telemetry</span>
+                <a href="mailto:engineering@hybridelectricals.com"
+                    class="footer-link">engineering@hybridelectricals.com</a>
+                <a href="tel:+18005550199" class="footer-link">+1 (800) 555-0199</a>
+                <span class="footer-link" style="color: var(--text-paper-faint);">25.2048° N, 55.2708° E</span>
+            </div>
+        </div>
+
+        <div class="footer-newsletter">
+            <form class="newsletter-form"
+                onsubmit="event.preventDefault(); alert('Subscribed to Hybrid Technical Dispatch.');">
+                <span class="eyebrow text-paper-muted">One engineering bulletin per month. Grid stability, standards,
+                    and equipment teardowns.</span>
+                <div class="newsletter-input-row">
+                    <input type="email" class="input-underline" placeholder="engineer@firm.com" required
+                        style="flex-grow: 1;">
+                    <button type="submit" class="newsletter-submit">subscribe</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="footer-certifications">
+            <span class="cert-label">compliance</span>
+            <div class="cert-items">
+                <span>ISO 9001:2015</span>
+                <span>IEC 61439-1/2</span>
+                <span>CE CERTIFIED</span>
+                <span>UL LISTED</span>
+                <span>DEKRA TESTED</span>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="eyebrow text-paper-muted">© 1998–2026 Hybrid Electricals LLC. All rights reserve<span
+                    class="text-accent-on-ink">D</span></p>
+            <div style="display: flex; gap: 1.5rem;">
+                <a href="#" class="eyebrow text-paper-faint" style="text-decoration: none;">specifications</a>
+                <a href="#" class="eyebrow text-paper-faint" style="text-decoration: none;">privacy</a>
+                <a href="#" class="eyebrow text-paper-faint" style="text-decoration: none;">terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
+    

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280" role="img" aria-label="Product image unavailable">
+  <rect width="400" height="280" rx="16" fill="#EEF0FB"/>
+  <rect x="136" y="64" width="128" height="112" rx="14" fill="#FFFFFF" stroke="#41438F" stroke-width="3"/>
+  <path d="M210 88L182 124h18l-10 32 32-38h-18z" fill="#41438F"/>
+  <circle cx="246" cy="82" r="10" fill="#E1F7EB" stroke="#00A650" stroke-width="2.5"/>
+  <text x="200" y="212" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700" fill="#171A2C">Hybrid Electricals</text>
+  <text x="200" y="232" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="12" fill="#687087">Product Image</text>
+</svg>
