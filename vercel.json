@@ -1,4 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node -e \"const fs=require('fs');const k=process.env.VITE_WEB3FORMS_KEY||process.env.NEXT_PUBLIC_WEB3FORMS_KEY||'';if(k){fs.writeFileSync('js/env.js','window.__WEB3FORMS_KEY__='+JSON.stringify(k)+';\\n');}\"",
   "outputDirectory": "."
 }

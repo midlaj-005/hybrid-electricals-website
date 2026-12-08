@@ -250,14 +250,18 @@
                 <p>The substation with a tight deadline. The high-voltage design others declined. We are ready.</p>
             </div>
             <div class="contact-card">
-                <form
-                    onsubmit="event.preventDefault();alert('Transmission dispatched. Hybrid Electricals LLC-O.P.C. will respond within 4 hours.');"
-                    class="contact-form">
-                    <input type="text" placeholder="Your name or organization" required class="contact-input">
-                    <input type="email" placeholder="Your email address" required class="contact-input">
-                    <textarea placeholder="Describe your requirements..." rows="3" required class="contact-input"
+                <form class="contact-form">
+                    <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off">
+                    <input type="text" name="name" placeholder="Your name or organization" required class="contact-input">
+                    <input type="email" name="email" placeholder="Your email address" required class="contact-input">
+                    <div class="contact-input-row">
+                        <input type="tel" name="phone" placeholder="Phone number (optional)" class="contact-input">
+                        <input type="text" name="product" placeholder="Brand / Product (optional)" class="contact-input">
+                    </div>
+                    <textarea name="message" placeholder="Describe your requirements..." rows="3" required class="contact-input"
                         style="resize:vertical;"></textarea>
                     <button type="submit" class="btn-primary">Send Enquiry &nearr;</button>
+                    <div class="form-feedback" role="status" aria-live="polite" hidden></div>
                 </form>
             </div>
         </div>
@@ -311,6 +315,8 @@
         </div>
     </footer>
 
+    <script src="js/env.js"></script>
+    <script src="js/contact-form.js"></script>
 </body>
 
 </html>
