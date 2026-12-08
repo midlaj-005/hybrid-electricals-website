@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="18" fill="#FFFFFF"/>
+  <!-- Blue 'h' mark -->
+  <rect x="14.5" y="10" width="22.5" height="80" fill="#3830FF"/>
+  <rect x="14.5" y="45.5" width="71" height="13.5" fill="#3830FF"/>
+  <rect x="64.6" y="45.5" width="20.9" height="44.5" fill="#3830FF"/>
+  <!-- Red top-right accent block -->
+  <rect x="62.3" y="10" width="23.2" height="31.2" fill="#F12D21"/>
+</svg>
