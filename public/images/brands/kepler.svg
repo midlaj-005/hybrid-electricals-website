@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" width="240" height="60" role="img" aria-label="KEPLER LED">
+  <g transform="translate(8,8)">
+    <circle cx="22" cy="22" r="20" fill="#171A2C"/>
+    <path d="M22 8c-5 0-9 4-9 9 0 3.4 1.9 6.3 4.6 7.8V28h8.8v-3.2c2.7-1.5 4.6-4.4 4.6-7.8 0-5-4-9-9-9z" fill="#F59E0B"/>
+    <rect x="18" y="30" width="8" height="3" rx="1" fill="#FFFFFF"/>
+    <rect x="19" y="34.5" width="6" height="2.5" rx="1" fill="#FFFFFF"/>
+  </g>
+  <text x="60" y="33" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="900" letter-spacing="0.5" fill="#171A2C">KEPLER<tspan fill="#E08B00">LED</tspan></text>
+  <text x="61" y="47" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1.4" fill="#687087">YOUR VISION, OUR LIGHT</text>
+</svg>
